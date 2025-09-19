@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>潭渊的工具箱</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 配置Tailwind自定义颜色和字体，与rate_calculator保持一致 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        neutral: '#6B7280',
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow { @apply shadow-lg hover:shadow-xl transition-shadow duration-300; }
+            .chip { @apply inline-flex items-center gap-2 text-sm font-medium px-3 py-1 rounded-full bg-gray-100 text-dark; }
+        }
+    </style>
+
+</head>
+
+<body class="font-inter bg-gray-50 min-h-screen flex items-center justify-center p-4 md:p-8">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- 头部 -->
+        <div class="bg-gradient-to-r from-primary to-primary/70 text-white p-6 md:p-8 text-center">
+            <h1 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold tracking-wide">潭渊的工具箱</h1>
+            <p class="mt-2 opacity-90">常用小工具集合，持续完善与扩展</p>
+        </div>
+
+        <!-- 工具列表 -->
+        <div class="p-6 md:p-10">
+            <div class="mb-6 flex items-center justify-between">
+                <div class="chip"><i class="fa fa-wrench"></i><span>工具列表</span></div>
+                <a href="https://github.com/" target="_blank" rel="noopener"
+                    class="text-primary hover:underline text-sm">反馈/建议</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- rate_calculator -->
+                <a href="rate_calculator.html"
+                    class="group block bg-gray-50 rounded-xl p-5 card-shadow focus:outline-none focus:ring-2 focus:ring-primary/40">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa fa-line-chart" aria-hidden="true"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-lg font-semibold text-dark truncate">数值变化率计算器</h3>
+                            <p class="mt-1 text-sm text-neutral">给定任意两个变量，计算第三个变量：c = (b/a - 1) × 100%</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="chip"><i class="fa fa-bolt"></i><span>实时计算</span></span>
+                                <span class="chip"><i class="fa fa-sliders"></i><span>滑块交互</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 占位示例：未来工具入口，可复制扩展 -->
+                <div
+                    class="bg-gray-50 rounded-xl p-5 border border-dashed border-gray-200 text-center text-neutral card-shadow">
+                    <div class="text-2xl mb-2">🚧</div>
+                    <div class="font-medium">更多工具开发中</div>
+                    <div class="text-sm mt-1">欢迎提出点子与需求</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
